@@ -2,7 +2,6 @@ use keygen_rs;
 use pyo3::prelude::*;
 use pyo3::{pyclass, pyfunction, pymethods, pymodule, wrap_pyfunction, Bound, PyResult};
 
-
 #[pymodule(name = "config")]
 pub fn config_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Hack: workaround for https://github.com/PyO3/pyo3/issues/759
@@ -43,21 +42,21 @@ impl KeygenConfig {
     )]
     #[new]
     #[allow(clippy::too_many_arguments)]
-    fn new(api_url: String,
-               api_version: String,
-               api_prefix: String,
-               account: String,
-               product: String,
-               package: Option<String>,
-               environment: Option<String>,
-               license_key: Option<String>,
-               token: Option<String>,
-               public_key: Option<String>,
-               platform: Option<String>,
-               user_agent: Option<String>,
-               verify_keygen_signature: Option<bool>,
-               max_clock_drift: Option<i64>,
-
+    fn new(
+        api_url: String,
+        api_version: String,
+        api_prefix: String,
+        account: String,
+        product: String,
+        package: Option<String>,
+        environment: Option<String>,
+        license_key: Option<String>,
+        token: Option<String>,
+        public_key: Option<String>,
+        platform: Option<String>,
+        user_agent: Option<String>,
+        verify_keygen_signature: Option<bool>,
+        max_clock_drift: Option<i64>,
     ) -> Self {
         KeygenConfig {
             inner: keygen_rs::config::KeygenConfig {
@@ -75,7 +74,7 @@ impl KeygenConfig {
                 platform,
                 user_agent,
                 max_clock_drift,
-            }
+            },
         }
     }
 
@@ -142,6 +141,11 @@ impl KeygenConfig {
     #[getter]
     fn max_clock_drift(&self) -> PyResult<Option<i64>> {
         Ok(self.inner.max_clock_drift)
+    }
+
+    #[getter]
+    fn verify_keygen_signature(&self) -> PyResult<Option<bool>> {
+        Ok(self.inner.verify_keygen_signature)
     }
 }
 
