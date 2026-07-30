@@ -11,4 +11,19 @@ def test_set_config(keygen_config):
 
     assert config.api_url == "https://api.keygen.sh"
     assert config.user_agent is None
+    assert config.verify_keygen_signature is True
+
+def test_verify_keygen_signature_getter():
+    from keygen_sh.config import KeygenConfig
+
+    config = KeygenConfig(
+        api_url="https://api.keygen.sh",
+        api_version="v1.7",
+        api_prefix="v1",
+        account="acct",
+        product="prod",
+        verify_keygen_signature=False,
+    )
+
+    assert config.verify_keygen_signature is False
 

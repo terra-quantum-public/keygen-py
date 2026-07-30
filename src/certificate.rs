@@ -1,5 +1,5 @@
 use pyo3::prelude::*;
-use pyo3::{pyclass, pymodule, Bound, PyResult, Python};
+use pyo3::{pyclass, pymethods, pymodule, Bound, PyResult, Python};
 
 #[pymodule(name = "certificate")]
 pub fn certificate_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
@@ -23,11 +23,25 @@ pub struct Certificate {
 }
 
 impl Certificate {
-    pub(crate) fn build(
-        enc: String,
-        sig: String,
-        alg: String,
-    ) -> Self {
+    pub(crate) fn build(enc: String, sig: String, alg: String) -> Self {
         Self { enc, sig, alg }
+    }
+}
+
+#[pymethods]
+impl Certificate {
+    #[getter]
+    fn enc(&self) -> PyResult<String> {
+        Ok(self.enc.clone())
+    }
+
+    #[getter]
+    fn sig(&self) -> PyResult<String> {
+        Ok(self.sig.clone())
+    }
+
+    #[getter]
+    fn alg(&self) -> PyResult<String> {
+        Ok(self.alg.clone())
     }
 }
